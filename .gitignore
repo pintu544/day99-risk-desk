@@ -1,0 +1,6 @@
+data_synth/
+submission.csv
+__pycache__/
+.vercel/
+node_modules/
+.vercel

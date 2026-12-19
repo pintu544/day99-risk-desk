@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <meta name="description" content="A synthetic, leakage-safe day-99 landmark survival workbench.">
+  <title>Day99 Risk Desk — Landmark survival workbench</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/engine.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workbench</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#main" aria-label="Day99 Risk Desk home"><span class="mark" aria-hidden="true">D<span>99</span></span><span>Risk Desk</span></a>
+      <p class="competition">NOVARTIS KAGGLE LANE <span>·</span> $50K <span>·</span> CLOSES 18 MAR 2027</p>
+      <span class="source-badge" id="source-badge">SYNTHETIC COHORT</span>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Day 99 risk desk</h1>
+        <p class="intro-copy">Rank progression risk from the first 99 days of clinical records. Every feature is time-locked to the landmark.</p>
+      </div>
+      <div class="landmark-stamp"><span class="stamp-day">99</span><span>DAY<br>LANDMARK</span></div>
+    </section>
+
+    <section class="controls-panel" aria-labelledby="controls-title">
+      <div class="panel-heading">
+        <div><h2 id="controls-title">Cohort and assumptions</h2></div>
+        <p class="panel-note">Ridge Cox PH <span aria-hidden="true">·</span> Breslow ties</p>
+      </div>
+      <form id="controls" class="control-form">
+        <label class="field"><span>Random seed</span><input id="seed" name="seed" type="number" value="7" step="1"></label>
+        <label class="field"><span>Patients</span><input id="n" name="n" type="number" value="600" min="30" max="5000" step="10"></label>
+        <label class="field"><span>Landmark day</span><input id="landmark" name="landmark" type="number" value="99" min="1" max="180" step="1"></label>
+        <label class="field"><span>Ridge λ</span><input id="lambda" name="lambda" type="number" value="1" min="0" max="100" step="0.1"></label>
+        <label class="field"><span>Horizon (days)</span><input id="horizon" name="horizon" type="number" value="365" min="1" max="730" step="1"></label>
+        <label class="check-field"><input id="risk-set" name="riskSet" type="checkbox" checked><span class="check-copy"><strong>Landmark risk set</strong><small>Exclude events or censoring on/before day 99</small></span></label>
+        <div class="control-actions">
+          <button class="button button-primary" type="submit">Run model</button>
+          <label class="button button-secondary upload-button" for="csv-file">Upload CSV</label>
+          <input id="csv-file" class="visually-hidden" type="file" accept=".csv,text/csv">
+        </div>
+      </form>
+      <p class="upload-hint">Patient-level CSV columns: <code>id,time,event</code> plus numeric features.</p>
+      <p class="status-line" id="status" role="status" aria-live="polite">Preparing synthetic cohort…</p>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="section-title-row"><div><h2 id="results-title">Model readout</h2></div><p class="run-meta" id="run-meta">SYNTHETIC · DAY 99</p></div>
+      <div class="kpi-grid" id="kpis" aria-live="polite">
+        <article class="kpi"><span>Risk set</span><strong id="kpi-patients">—</strong><small>patients included</small></article>
+        <article class="kpi"><span>Observed events</span><strong id="kpi-events">—</strong><small>in the risk set</small></article>
+        <article class="kpi kpi-focus"><span>5-fold CV C-index</span><strong id="kpi-cv">—</strong><small>seeded validation</small></article>
+        <article class="kpi"><span>Apparent C-index</span><strong id="kpi-apparent">—</strong><small>training cohort</small></article>
+        <article class="kpi"><span>Records withheld</span><strong id="kpi-dropped">—</strong><small>after landmark day</small></article>
+        <article class="kpi"><span>Early exclusions</span><strong id="kpi-excluded">—</strong><small>at or before landmark</small></article>
+      </div>
+    </section>
+
+    <div class="analysis-grid">
+      <section class="data-panel calibration-panel" aria-labelledby="calibration-title">
+        <div class="panel-heading"><div><h2 id="calibration-title">Risk calibration</h2></div><span class="small-note" id="horizon-label">365-day horizon</span></div>
+        <div class="table-scroll" role="region" aria-label="Risk calibration by quintile" tabindex="0">
+          <table><caption class="visually-hidden">Predicted and Kaplan-Meier observed risk by risk quintile</caption>
+            <thead><tr><th scope="col">Quintile</th><th scope="col">Patients</th><th scope="col">Predicted</th><th scope="col">KM observed</th></tr></thead>
+            <tbody id="calibration-body"><tr><td colspan="4" class="empty-cell">Run a model to view calibration.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Observed risk is 1 − Kaplan–Meier survival at the selected horizon.</p>
+      </section>
+
+      <section class="data-panel coefficient-panel" aria-labelledby="coeff-title">
+        <div class="panel-heading"><div><h2 id="coeff-title">Model coefficients</h2></div><span class="small-note" id="convergence-label">Awaiting fit</span></div>
+        <div class="table-scroll coefficient-scroll" role="region" aria-label="Cox model coefficients" tabindex="0">
+          <table><caption class="visually-hidden">Feature coefficients and synthetic ground truth</caption>
+            <thead><tr><th scope="col">Feature</th><th scope="col">β</th><th scope="col" id="truth-heading">Truth</th><th scope="col">Relative |β|</th></tr></thead>
+            <tbody id="coeff-body"><tr><td colspan="4" class="empty-cell">Coefficients appear after the model runs.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="data-panel risk-panel" aria-labelledby="risk-title">
+      <div class="panel-heading"><div><h2 id="risk-title">Highest predicted risk</h2></div><span class="small-note">Top 15 · descending linear predictor</span></div>
+      <div class="table-scroll" role="region" aria-label="Top 15 patients by predicted risk" tabindex="0">
+        <table><caption class="visually-hidden">Top 15 patients ranked by predicted risk score</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Patient ID</th><th scope="col">Risk score</th><th scope="col">Quintile</th><th scope="col">Time</th><th scope="col">Event</th></tr></thead>
+          <tbody id="risk-body"><tr><td colspan="6" class="empty-cell">Ranked patients appear after the model runs.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="export-strip" aria-labelledby="export-title">
+      <div><h2 id="export-title">Exports</h2><p>Ranked risk scores and model details, clearly marked by provenance.</p></div>
+      <div class="export-actions"><button class="button button-dark" id="download-csv" type="button" disabled>Download submission CSV</button><button class="button button-light" id="download-card" type="button" disabled>Download model card</button></div>
+    </section>
+
+    <footer class="honesty-footer">
+      <div class="footer-rule"><span aria-hidden="true">!</span><p><strong>Synthetic demonstration only.</strong> These generated records and results are not clinical evidence and are not a Kaggle submission.</p></div>
+      <div class="footer-columns">
+        <p><strong>Method</strong> Patient-level landmark features use records on or before day 99. Ridge-penalised Cox PH uses Breslow ties; concordance compares event-before-censor pairs.</p>
+        <p><strong>Rules gate</strong> Real competition data remains untouched until the competition rules are accepted. Confirm target names, metric, and submission format in Kaggle first.</p>
+        <p><strong>Assumption</strong> Export uses <code>id,prediction</code>, with higher values indicating higher risk. This format is unverified against the competition sample.</p>
+      </div>
+      <p class="footer-end">DAY99 RISK DESK <span>·</span> SYNTHETIC WORKBENCH <span>·</span> NO PERSONAL DATA</p>
+    </footer>
+  </main>
+</body>
+</html>
