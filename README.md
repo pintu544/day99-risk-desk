@@ -1,5 +1,7 @@
 # Day99 Risk Desk
 
+**Live demo:** https://day99-risk-desk.vercel.app
+
 Day99 Risk Desk is a static, leakage-safe landmark survival workbench for exploring early progression risk. It creates patient-level longitudinal summaries using records through the selected landmark, fits a ridge-penalised Cox model with Breslow handling for tied events, and reports concordance and risk-quintile calibration.
 
 ## Synthetic data only

@@ -1,15 +1,15 @@
 # GRILL — Day99 Risk Desk (Novartis Kaggle lane)
 
-Date: 19 Dec 2026. Builder: Muse for Pintu Kumar (solo, professional, India, graduated 2022).
+Date: 19 Dec 2026. Builder: Muse (solo, professional, India, graduated 2022).
 
 ## Verified facts (official/primary sources, checked 19 Dec 2026)
 - Competition: "Novartis - Breast Cancer Progression Prediction", Kaggle slug `novartis-breastcancer`
-  (verified via Kaggle API competitions/list with Pintu's stored token; title, reward "50,000 Usd",
+  (verified via Kaggle API competitions/list with a stored token; title, reward "50,000 Usd",
   maxTeamSize 5, evaluationMetric "Novartis Metric").
 - Task: rank relative risk of earlier disease worsening (progression-free survival) from early
   clinical records — first 99 days of treatment (Kaggle/Novartis announcements).
 - Prize pool $50,000 across 7 places, 1st $12,000 (secondary guide reading Kaggle rules 19 Dec;
-  re-verify split on rules page after Pintu accepts rules).
+  re-verify split on rules page after owner accepts rules).
 - Timeline: started 17 Dec 2026; entry/team-merger deadline 11 Mar 2027 23:59 UTC
   (12 Mar 05:29 IST); final submission 18 Mar 2027 23:59 UTC (19 Mar 05:29 IST).
 - Field: 1,663 teams on 19 Dec (Kaggle competitions page). Public leaderboard top score 0.71
@@ -26,7 +26,7 @@ Date: 19 Dec 2026. Builder: Muse for Pintu Kumar (solo, professional, India, gra
 
 ## Hard gates / unknowns
 1. RULES ACCEPTANCE GATE: competition data is "Subject to Competition Rules". We have NOT
-   downloaded train/test data and will not until Pintu accepts the rules in his browser
+   downloaded train/test data and will not until owner accepts the rules in the browser
    (parent executes; this agent has no live browser). Today's build therefore trains on a
    clearly labelled SYNTHETIC cohort with a known hazard, plus a ready-to-run pipeline for
    the real files. No leaderboard score is claimed.
